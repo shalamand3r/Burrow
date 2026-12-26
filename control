@@ -1,6 +1,6 @@
 Package: com.shalamand3r.lint
 Name: Lint
-Version: 1.0
+Version: 1.0.1
 Architecture: iphoneos-arm64
 Description: Forgotten app icons change over time!
 Maintainer: shalamand3r

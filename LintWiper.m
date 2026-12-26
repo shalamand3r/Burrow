@@ -5,7 +5,7 @@
 static const NSTimeInterval LintWipeTime = 0.75;
 
 @implementation LintWiper {
-    __weak UIView *_icon, *_page;
+    __weak UIView *_icon;
     __weak LintDustView *_dust;
     CAEmitterLayer *_puff;
     CADisplayLink *_link; // only while it wipes
@@ -105,19 +105,6 @@ static const void *LintWiperKey = &LintWiperKey;
 
 #pragma mark - Dust in the air
 
-- (void)arrange {
-    NSMutableArray<UIView *> *others = [NSMutableArray array];
-    BOOL flying = NO;
-    for (UIView *view in _page.subviews) {
-        if (![view isKindOfClass:_icon.class]) continue;
-        LintWiper *wiper = objc_getAssociatedObject(view, LintWiperKey);
-        if (wiper && wiper->_puff) flying = YES;
-        else [others addObject:view];
-        view.layer.zPosition = 0;
-    }
-    if (flying) for (UIView *view in others) view.layer.zPosition = 1;
-}
-
 - (CAEmitterLayer *)puff {
     LintDustView *dust = _dust;
     if (_puff || !dust.superview || UIAccessibilityIsReduceMotionEnabled()) return _puff;
@@ -157,8 +144,7 @@ static const void *LintWiperKey = &LintWiperKey;
     _puff.birthRate = 0;
     _puff.beginTime = CACurrentMediaTime();
     [dust.superview.layer insertSublayer:_puff above:dust.layer]; // under the badge
-    _page = _icon.superview;
-    [self arrange];
+    _icon.layer.zPosition = -1; // dust flies behind the other icons, moving those instead makes their shadows blink
     return _puff;
 }
 
@@ -186,7 +172,7 @@ static const void *LintWiperKey = &LintWiperKey;
 - (void)putDown {
     [_puff removeFromSuperlayer];
     _puff = nil;
-    [self arrange];
+    _icon.layer.zPosition = 0;
 }
 
 - (void)shine {
