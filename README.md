@@ -10,6 +10,25 @@
   </picture>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Screenshots/dust-dark.png">
+    <img src="Screenshots/dust-light.png" width="23%" alt="Dust on the Home Screen">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Screenshots/snow-dark.png">
+    <img src="Screenshots/snow-light.png" width="23%" alt="Snow on the Home Screen">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Screenshots/cobwebs-dark.png">
+    <img src="Screenshots/cobwebs-light.png" width="23%" alt="Cobwebs on the Home Screen">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Screenshots/moss-dark.png">
+    <img src="Screenshots/moss-light.png" width="23%" alt="Moss on the Home Screen">
+  </picture>
+</p>
+
 ---
 
 ## Compatibility
