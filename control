@@ -1,0 +1,11 @@
+Package: com.shalamand3r.lint
+Name: Lint
+Version: 1.0
+Architecture: iphoneos-arm64
+Description: Forgotten app icons change over time!
+Maintainer: shalamand3r
+Author: shalamand3r
+Section: Tweaks
+Icon: https://github.com/shalamand3r/shalamand3r.github.io/blob/main/icons/lint.png?raw=true
+SileoDepiction: https://raw.githubusercontent.com/shalamand3r/shalamand3r.github.io/refs/heads/main/depictions/lint.json
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate (>= 0.9.5000), preferenceloader
