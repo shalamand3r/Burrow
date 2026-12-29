@@ -2,34 +2,35 @@
 #import <Preferences/PSSpecifier.h>
 #import <Preferences/PSTableCell.h>
 #import <UIKit/UIKit.h>
-#import "../LintStore.h"
-#import "LintShelf.h"
+#import "../BurrowStore.h"
+#import "BurrowShelf.h"
+#import "GitHubRow.h"
 
-static const CGFloat LintHeaderHeight = 182;
+static const CGFloat BurrowHeaderHeight = 182;
 
-@interface PSListController (LintScrolling)
+@interface PSListController (BurrowScrolling)
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView;
 @end
 
-@interface PSListController (LintRows)
+@interface PSListController (BurrowRows)
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath;
 @end
 
-@interface LintShelfCell : PSTableCell
+@interface BurrowShelfCell : PSTableCell
 @end
 
-@implementation LintShelfCell
+@implementation BurrowShelfCell
 - (void)setBackgroundColor:(UIColor *)color { [super setBackgroundColor:UIColor.clearColor]; }
 @end
 
-@interface LintRootListController : PSListController
+@interface BurrowRootListController : PSListController
 @end
 
-static UIColor *LintAccentColor(void) {
+static UIColor *BurrowAccentColor(void) {
     return [UIColor colorWithRed:253 / 255.0 green:167 / 255.0 blue:172 / 255.0 alpha:1]; // #fda7ac like the sileo page
 }
 
-static UIImage *LintRowSymbol(NSString *name) {
+static UIImage *BurrowRowSymbol(NSString *name) {
     UIImageSymbolConfiguration *configuration = [UIImageSymbolConfiguration configurationWithPointSize:18 weight:UIImageSymbolWeightMedium];
     UIImage *symbol = name.length ? [UIImage systemImageNamed:name withConfiguration:configuration] : nil;
     if (!symbol) return nil;
@@ -41,31 +42,22 @@ static UIImage *LintRowSymbol(NSString *name) {
     }] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
 }
 
-static UIImage *LintBlankIcon(void) {
-    return [[[UIGraphicsImageRenderer alloc] initWithSize:CGSizeMake(29, 29)] imageWithActions:^(UIGraphicsImageRendererContext *context) {}];
-}
-
-static UIImage *LintGitHubIcon; // kept while settings is open so it is there right away next time
-
-@implementation LintRootListController {
+@implementation BurrowRootListController {
     UIImageView *_icon;
     UILabel *_title;           // the big one on the page
     UILabel *_navigationTitle; // and the one that takes over in the navigation bar
-    LintShelf *_shelf;
+    BurrowShelf *_shelf;
 }
 
-+ (NSUserDefaults *)settings { return [[NSUserDefaults alloc] initWithSuiteName:LINT_SETTINGS]; }
++ (NSUserDefaults *)settings { return [[NSUserDefaults alloc] initWithSuiteName:BURROW_SETTINGS]; }
 
 - (NSArray *)specifiers {
     if (!_specifiers) {
         _specifiers = [self loadSpecifiersFromPlistName:@"Root" target:self];
         for (PSSpecifier *row in _specifiers) {
-            UIImage *symbol = LintRowSymbol([row propertyForKey:@"symbol"]);
+            UIImage *symbol = BurrowRowSymbol([row propertyForKey:@"symbol"]);
             if (symbol) [row setProperty:symbol forKey:@"iconImage"];
         }
-        PSSpecifier *gitHub = [self specifierForID:@"GitHubCell"];
-        [gitHub setProperty:LintGitHubIcon ?: LintBlankIcon() forKey:@"iconImage"];
-        if (!LintGitHubIcon) [gitHub setProperty:@YES forKey:@"loading"];
     }
     return _specifiers;
 }
@@ -73,13 +65,13 @@ static UIImage *LintGitHubIcon; // kept while settings is open so it is there ri
 - (void)viewDidLoad {
     [super viewDidLoad];
     [self setUpHeader];
-    _shelf = [[LintShelf alloc] initWithFrame:CGRectMake(0, 0, 320, LintShelf.height)];
+    _shelf = [[BurrowShelf alloc] initWithFrame:CGRectMake(0, 0, 320, BurrowShelf.height)];
     _shelf.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     [self refreshIcon];
     [self refreshShelf];
 
     _navigationTitle = [UILabel new];
-    _navigationTitle.text = @"Lint";
+    _navigationTitle.text = @"Burrow";
     _navigationTitle.font = [UIFont systemFontOfSize:17 weight:UIFontWeightSemibold];
     _navigationTitle.alpha = 0;
     [_navigationTitle sizeToFit];
@@ -88,9 +80,9 @@ static UIImage *LintGitHubIcon; // kept while settings is open so it is there ri
 
 - (void)viewWillAppear:(BOOL)animated {
     [super viewWillAppear:animated];
-    [UISwitch appearanceWhenContainedInInstancesOfClasses:@[LintRootListController.class]].onTintColor = LintAccentColor();
-    self.view.tintColor = LintAccentColor();
-    [self loadGitHubIcon];
+    [UISwitch appearanceWhenContainedInInstancesOfClasses:@[BurrowRootListController.class]].onTintColor = BurrowAccentColor();
+    self.view.tintColor = BurrowAccentColor();
+    GitHubRowLoad(self);
 }
 
 - (void)setPreferenceValue:(id)value specifier:(PSSpecifier *)specifier {
@@ -109,15 +101,13 @@ static UIImage *LintGitHubIcon; // kept while settings is open so it is there ri
         _shelf.frame = cell.contentView.bounds;
         [cell.contentView addSubview:_shelf];
     }
-    BOOL link = [[row propertyForKey:@"id"] isEqual:@"GitHubCell"];
-    if ([row propertyForKey:@"symbol"]) cell.imageView.tintColor = link ? UIColor.systemBlueColor : LintAccentColor();
-    if (link) cell.textLabel.textColor = UIColor.systemBlueColor;
-    [self showSpinner:[[row propertyForKey:@"loading"] boolValue] inCell:cell];
+    if ([row propertyForKey:@"symbol"]) cell.imageView.tintColor = BurrowAccentColor();
+    GitHubRowStyle(cell, row);
     return cell;
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if ([[[self specifierAtIndexPath:indexPath] propertyForKey:@"id"] isEqual:@"shelf"]) return LintShelf.height;
+    if ([[[self specifierAtIndexPath:indexPath] propertyForKey:@"id"] isEqual:@"shelf"]) return BurrowShelf.height;
     return [super tableView:tableView heightForRowAtIndexPath:indexPath];
 }
 
@@ -125,7 +115,7 @@ static UIImage *LintGitHubIcon; // kept while settings is open so it is there ri
 
 - (void)setUpHeader {
     CGFloat width = CGRectGetWidth(self.table.bounds);
-    UIView *header = [[UIView alloc] initWithFrame:CGRectMake(0, 0, width, LintHeaderHeight)];
+    UIView *header = [[UIView alloc] initWithFrame:CGRectMake(0, 0, width, BurrowHeaderHeight)];
 
     _icon = [[UIImageView alloc] initWithFrame:CGRectMake((width - 100) / 2, 20, 100, 100)];
     _icon.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleRightMargin;
@@ -135,7 +125,7 @@ static UIImage *LintGitHubIcon; // kept while settings is open so it is there ri
     [header addSubview:_icon];
 
     _title = [[UILabel alloc] initWithFrame:CGRectMake(0, 130, width, 40)];
-    _title.text = @"Lint";
+    _title.text = @"Burrow";
     _title.font = [UIFont systemFontOfSize:30 weight:UIFontWeightBold];
     _title.textAlignment = NSTextAlignmentCenter;
     _title.autoresizingMask = UIViewAutoresizingFlexibleWidth;
@@ -168,74 +158,21 @@ static UIImage *LintGitHubIcon; // kept while settings is open so it is there ri
 
 - (void)refreshIcon {
     BOOL dark = self.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark;
-    _icon.image = [UIImage imageNamed:dark ? @"LintIconDark" : @"LintIconLight" inBundle:[NSBundle bundleForClass:self.class] compatibleWithTraitCollection:nil];
+    _icon.image = [UIImage imageNamed:dark ? @"BurrowIconDark" : @"BurrowIconLight" inBundle:[NSBundle bundleForClass:self.class] compatibleWithTraitCollection:nil];
 }
 
 - (void)refreshShelf {
-    NSUserDefaults *settings = LintRootListController.settings;
+    NSUserDefaults *settings = BurrowRootListController.settings;
     BOOL (^on)(NSString *) = ^(NSString *key) { return (BOOL)([settings objectForKey:key] ? [settings boolForKey:key] : YES); };
     NSInteger days = [settings integerForKey:@"days"];
-    [_shelf showDays:days > 1 ? days : 14 look:(LintLook){[settings integerForKey:@"style"], on(@"details")} haptics:on(@"haptics") enabled:on(@"enabled")];
+    [_shelf showDays:days > 1 ? days : 14 look:(BurrowLook){.style = [settings integerForKey:@"style"], .details = on(@"details")} haptics:on(@"haptics") enabled:on(@"enabled")];
 }
 
 #pragma mark - GitHub
 
 - (void)openGithub {
     [[[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleMedium] impactOccurred];
-    [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/shalamand3r/Lint"] options:@{} completionHandler:nil];
-}
-
-- (void)loadGitHubIcon {
-    if (LintGitHubIcon) {
-        [self showGitHubIcon:LintGitHubIcon];
-        return;
-    }
-    NSURL *address = [NSURL URLWithString:@"https://github.com/shalamand3r.png?size=120"];
-    NSURLRequest *request = [NSURLRequest requestWithURL:address cachePolicy:NSURLRequestReturnCacheDataElseLoad timeoutInterval:15];
-    __weak LintRootListController *weakSelf = self;
-    [[NSURLSession.sharedSession dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
-        UIImage *picture = data ? [UIImage imageWithData:data] : nil;
-        dispatch_async(dispatch_get_main_queue(), ^{
-            static NSData *shown;
-            if (picture && ![data isEqualToData:shown]) {
-                shown = data;
-                CGRect frame = CGRectMake(0, 0, 29, 29);
-                LintGitHubIcon = [[[UIGraphicsImageRenderer alloc] initWithSize:frame.size] imageWithActions:^(UIGraphicsImageRendererContext *context) {
-                    [[UIBezierPath bezierPathWithRoundedRect:frame cornerRadius:7] addClip];
-                    [picture drawInRect:frame];
-                }];
-            }
-            [weakSelf showGitHubIcon:LintGitHubIcon ?: LintRowSymbol(@"chevron.left.forwardslash.chevron.right")];
-        });
-    }] resume];
-}
-
-- (void)showGitHubIcon:(UIImage *)icon {
-    PSSpecifier *row = [self specifierForID:@"GitHubCell"];
-    if (!row || [row propertyForKey:@"iconImage"] == icon) return;
-    [row setProperty:icon forKey:@"iconImage"];
-    [row removePropertyForKey:@"loading"];
-    [self reloadSpecifier:row];
-}
-
-- (void)showSpinner:(BOOL)loading inCell:(UITableViewCell *)cell {
-    static const NSInteger tag = 1234;
-    UIActivityIndicatorView *spinner = [cell.imageView viewWithTag:tag];
-    if (!loading) {
-        [spinner removeFromSuperview];
-        return;
-    }
-    if (!spinner) {
-        spinner = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
-        spinner.tag = tag;
-        spinner.translatesAutoresizingMaskIntoConstraints = NO;
-        [cell.imageView addSubview:spinner];
-        [NSLayoutConstraint activateConstraints:@[
-            [spinner.centerXAnchor constraintEqualToAnchor:cell.imageView.centerXAnchor],
-            [spinner.centerYAnchor constraintEqualToAnchor:cell.imageView.centerYAnchor],
-        ]];
-    }
-    [spinner startAnimating];
+    [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"https://github.com/shalamand3r/Burrow"] options:@{} completionHandler:nil];
 }
 
 @end

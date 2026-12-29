@@ -3,20 +3,20 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Lint</string>
+	<string>Burrow</string>
 	<key>CFBundleExecutable</key>
-	<string>LintPrefs</string>
+	<string>BurrowPrefs</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.shalamand3r.lint.preferences</string>
 	<key>CFBundleName</key>
-	<string>LintPrefs</string>
+	<string>BurrowPrefs</string>
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.1</string>
+	<string>2.0</string>
 	<key>CFBundleVersion</key>
-	<string>1.0.1</string>
+	<string>2.0</string>
 	<key>NSPrincipalClass</key>
-	<string>LintRootListController</string>
+	<string>BurrowRootListController</string>
 </dict>
 </plist>

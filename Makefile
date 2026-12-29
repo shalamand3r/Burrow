@@ -8,28 +8,28 @@ INSTALL_TARGET_PROCESSES = SpringBoard
 
 include $(THEOS)/makefiles/common.mk
 
-TWEAK_NAME = Lint
-BUNDLE_NAME = LintPrefs
+TWEAK_NAME = Burrow
+BUNDLE_NAME = BurrowPrefs
 
 # Drawn on the Home Screen and in the settings preview.
-DUST_FILES = LintDust.m LintDustView.m LintWiper.m
+COVER_FILES = BurrowCover.m BurrowCoverView.m BurrowWiper.m
 
-Lint_FILES = Tweak.x LintStore.m $(DUST_FILES)
-Lint_FRAMEWORKS = UIKit QuartzCore CoreGraphics
-Lint_LIBRARIES = sqlite3
-Lint_CFLAGS = -fobjc-arc -Wall -Wextra -Wno-unused-parameter
+Burrow_FILES = Tweak.x BurrowStore.m $(COVER_FILES)
+Burrow_FRAMEWORKS = UIKit QuartzCore CoreGraphics
+Burrow_LIBRARIES = sqlite3
+Burrow_CFLAGS = -fobjc-arc -Wall -Wextra -Wno-unused-parameter
 
-LintPrefs_FILES = LintPrefs/LintRootListController.m LintPrefs/LintShelf.m $(DUST_FILES)
-LintPrefs_INSTALL_PATH = /Library/PreferenceBundles
-LintPrefs_FRAMEWORKS = UIKit QuartzCore CoreGraphics
-LintPrefs_PRIVATE_FRAMEWORKS = Preferences
-LintPrefs_CFLAGS = -fobjc-arc -Wall -Wextra -Wno-unused-parameter
-LintPrefs_RESOURCE_DIRS = LintPrefs/Resources
+BurrowPrefs_FILES = BurrowPrefs/BurrowRootListController.m BurrowPrefs/BurrowShelf.m $(COVER_FILES)
+BurrowPrefs_INSTALL_PATH = /Library/PreferenceBundles
+BurrowPrefs_FRAMEWORKS = UIKit QuartzCore CoreGraphics
+BurrowPrefs_PRIVATE_FRAMEWORKS = Preferences
+BurrowPrefs_CFLAGS = -fobjc-arc -Wall -Wextra -Wno-unused-parameter
+BurrowPrefs_RESOURCE_DIRS = BurrowPrefs/Resources
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 include $(THEOS_MAKE_PATH)/bundle.mk
 
 internal-stage::
 	$(ECHO_NOTHING)mkdir -p $(THEOS_STAGING_DIR)/Library/PreferenceLoader/Preferences$(ECHO_END)
-	$(ECHO_NOTHING)cp LintPrefs/entry.plist $(THEOS_STAGING_DIR)/Library/PreferenceLoader/Preferences/LintPrefs.plist$(ECHO_END)
+	$(ECHO_NOTHING)cp BurrowPrefs/entry.plist $(THEOS_STAGING_DIR)/Library/PreferenceLoader/Preferences/BurrowPrefs.plist$(ECHO_END)
 	$(ECHO_NOTHING)chmod -R a+rX $(THEOS_STAGING_DIR)$(ECHO_END) # SpringBoard and Settings run as mobile.

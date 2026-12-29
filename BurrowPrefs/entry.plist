@@ -1,10 +1,10 @@
 {
     entry = {
-        bundle = LintPrefs;
+        bundle = BurrowPrefs;
         cell = PSLinkCell;
-        detail = LintRootListController;
+        detail = BurrowRootListController;
         icon = icon.png;
         isController = 1;
-        label = Lint;
+        label = Burrow;
     };
 }
