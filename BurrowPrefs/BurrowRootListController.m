@@ -75,7 +75,9 @@ static UIImage *BurrowRowSymbol(NSString *name) {
     _navigationTitle.font = [UIFont systemFontOfSize:17 weight:UIFontWeightSemibold];
     _navigationTitle.alpha = 0;
     [_navigationTitle sizeToFit];
-    self.navigationItem.titleView = _navigationTitle;
+    UIView *place = [[UIView alloc] initWithFrame:_navigationTitle.bounds]; // the bar changes the opacity of this one itself
+    [place addSubview:_navigationTitle];
+    self.navigationItem.titleView = place;
 }
 
 - (void)viewWillAppear:(BOOL)animated {

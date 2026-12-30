@@ -39,7 +39,7 @@ static const CGFloat BurrowIconSize = 57, BurrowIconTop = 18;
         [icon addSubview:picture];
         BurrowCoverView *cover = [[BurrowCoverView alloc] initWithFrame:icon.bounds];
         cover.cornerRadius = BurrowIconSize * 0.225;
-        cover.fadesIn = YES;
+        cover.fades = YES;
         [icon addSubview:cover];
         [self addSubview:icon];
         __weak BurrowShelf *weakSelf = self;
