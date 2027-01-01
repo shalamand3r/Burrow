@@ -1,6 +1,5 @@
 #import "BurrowCoverView.h"
 #import "BurrowCover.h"
-#import <objc/runtime.h>
 
 static const NSTimeInterval BurrowFadeTime = 0.7;
 

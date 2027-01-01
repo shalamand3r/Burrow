@@ -1,6 +1,8 @@
 # Burrow 🐰
 ### Forgotten app icons change over time!
 
+Burrow slowly covers the apps you forgot about in **flowers**, **sand**, **leaves**, or **snow**, until you open them again.
+
 ---
 
 <p align="center">

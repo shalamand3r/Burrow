@@ -2,7 +2,6 @@
 #import <Foundation/Foundation.h>
 
 enum { BurrowSteps = 14 }; // from clean to fully covered
-extern const float BurrowHome; // somebody moves in above this
 
 typedef NS_ENUM(NSInteger, BurrowStyle) { // saved in the settings winter was already 1
     BurrowStyleSpring,
@@ -16,8 +15,7 @@ typedef struct { BurrowStyle style; BOOL details; } BurrowLook;
 typedef struct { CGFloat size, scale, radius; } BurrowShape;
 
 @interface BurrowCover : NSObject
-@property (nonatomic, readonly) size_t pixels;       // width and height
-@property (nonatomic, readonly) const uint8_t *bytes; // rgba premultiplied
+@property (nonatomic, readonly) size_t pixels; // width and height
 @property (nonatomic, readonly) CGImageRef image;
 
 + (instancetype)coverWithSeed:(uint32_t)seed level:(CGFloat)level shape:(BurrowShape)shape look:(BurrowLook)look;

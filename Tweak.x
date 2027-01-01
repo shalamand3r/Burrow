@@ -27,7 +27,6 @@
 
 @interface SBIconImageView : UIView
 @property (nonatomic, readonly) SBIcon *icon;
-@property (nonatomic, readonly) NSString *location;
 @property (nonatomic, weak) SBIconView *iconView;
 @property (nonatomic, readonly) double continuousCornerRadius;
 @end

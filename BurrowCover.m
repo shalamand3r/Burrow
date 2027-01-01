@@ -57,7 +57,7 @@ static void BurrowStroke(CGContextRef context, CGPathRef path, BurrowColor color
     CGContextStrokePath(context);
 }
 
-const float BurrowHome = 0.93f;
+static const float BurrowHome = 0.93f; // somebody moves in above this
 
 static void BurrowDot(CGContextRef context, float x, float y, float wide, float high, BurrowColor color, float alpha) {
     CGContextSetRGBFillColor(context, color.red, color.green, color.blue, alpha);
@@ -189,7 +189,6 @@ static NSString *BurrowKey(uint32_t seed, int step, BurrowShape shape, BurrowLoo
     _pixels = (size_t)lroundf(size * scale);
     _data = [NSMutableData dataWithLength:_pixels * _pixels * 4];
     uint8_t *bytes = _data.mutableBytes;
-    _bytes = bytes;
 
     if (look.style == BurrowStyleWinter) [self drawSnow:bytes seed:seed level:level size:size scale:scale details:look.details];
     else if (look.style == BurrowStyleSummer) [self drawSand:bytes seed:seed level:level size:size scale:scale details:look.details];

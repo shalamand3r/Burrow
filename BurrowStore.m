@@ -100,7 +100,7 @@ static NSArray<NSString *> *BurrowInstalledApps(void) {
 @implementation BurrowStore {
     NSInteger _days;
     NSMutableDictionary<NSString *, NSNumber *> *_clean;
-    BOOL _reading, _unsaved;
+    BOOL _enabled, _reading, _unsaved;
     NSTimeInterval _saveAt;
 }
 

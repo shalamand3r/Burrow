@@ -14,7 +14,7 @@ extern NSString *const BurrowStoreDidChangeNotification;
 
 @interface BurrowStore : NSObject
 @property (class, nonatomic, readonly) BurrowStore *shared;
-@property (nonatomic, readonly) BOOL enabled, haptics;
+@property (nonatomic, readonly) BOOL haptics;
 @property (nonatomic, readonly) BurrowLook look;
 @property (nonatomic, readonly) NSArray<NSString *> *apps;
 
